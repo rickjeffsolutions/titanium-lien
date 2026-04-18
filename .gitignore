@@ -1,0 +1,107 @@
+# titanium-lien .gitignore
+# started this project march 2022, still adding to this file apparently
+
+# === node / js garbage ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.next/
+out/
+build/
+.cache/
+
+# === python ===
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+*.whl
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# === env files — DO NOT COMMIT THESE EVER, RODRIGO ===
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+*.env
+secrets.yaml
+secrets.yml
+config/secrets/
+
+# === generated PDF outputs — these get HUGE ===
+# the lien documents themselves, jurisdiction-specific packages, etc.
+output/pdfs/
+generated/
+lien_output/
+filing_packages/
+tmp_filings/
+# Юра добавил эту папку в ноябре, не удаляй
+court_ready/
+
+# === court filing credential caches ===
+# PACER, state e-file portals, etc.
+# TODO: we need a proper secrets vault, this is insane (CR-2291)
+.court_creds/
+court_cache/
+filing_auth/
+*.session_token
+*.court_session
+pacer_session.json
+tyler_auth_cache/
+# odyssey portal token cache — expires every 8h anyway but still
+odyssey_tokens/
+lapses/
+
+# === editor / OS junk ===
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+*.iml
+.project
+
+# === local dev / personal ===
+scratch/
+sandbox/
+notes/
+personal_notes/
+# meine eigenen test-dateien lol
+fabian_test/
+local_test_data/
+*.local.json
+devonly/
+
+# === db / data ===
+*.sqlite
+*.sqlite3
+*.db
+data/local/
+fixtures/private/
+
+# === certs and keys ===
+*.pem
+*.key
+*.p12
+*.pfx
+# TODO(#441): rotate these before the demo on the 23rd
+
+# === logs ===
+logs/
+*.log
+log/
